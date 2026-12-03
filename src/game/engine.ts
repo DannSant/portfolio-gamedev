@@ -259,8 +259,11 @@ export class PlatformerGame {
   // ───────────────────────────── input ─────────────────────────────
 
   key(k: GameKey, down: boolean) {
-    this.idle = 0;
-    if (this.mode !== "keys") this.setMode("keys");
+    // Only a press takes control; a release (maybe from scrolling elsewhere) just lets go.
+    if (down) {
+      this.idle = 0;
+      if (this.mode !== "keys") this.setMode("keys");
+    }
     if (k === "jump") {
       if (down && !this.input.jump) this.p.buffer = BUFFER;
       if (!down && this.p.vy < -100) this.p.vy *= 0.5; // variable jump height

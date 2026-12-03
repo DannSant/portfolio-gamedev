@@ -16,7 +16,7 @@ export default function Projects() {
 
         <div ref={ref} className={`reveal grid gap-14 md:grid-cols-2 ${visible ? "is-visible" : ""}`}>
           {projects.map((p, i) => (
-            <ProjectCard key={p.youtubeId} {...p} index={i} />
+            <ProjectCard key={p.title.en} {...p} index={i} />
           ))}
         </div>
       </div>
